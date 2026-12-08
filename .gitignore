@@ -1,0 +1,7 @@
+node_modules/
+src/node_modules/
+data/
+*.db
+*.db-journal
+*.log
+.DS_Store
