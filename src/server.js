@@ -485,7 +485,8 @@ function start({ host = HOST, port = PORT, noBrowser = false } = {}) {
   return server;
 }
 
-module.exports = { app, start };
+app.start = start;
+module.exports = app;
 
 if (require.main === module) {
   start();
