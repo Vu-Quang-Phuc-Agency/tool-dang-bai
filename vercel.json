@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "src/server.js": {
+      "includeFiles": [
+        "node_modules/node-sqlite3-wasm/dist/node-sqlite3-wasm.wasm"
+      ]
+    }
+  }
+}

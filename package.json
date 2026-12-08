@@ -1,0 +1,13 @@
+{
+  "name": "tool-dang-bai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/server.js",
+  "workspaces": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

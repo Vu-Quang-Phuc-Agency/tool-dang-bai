@@ -5,3 +5,8 @@ data/
 *.db-journal
 *.log
 .DS_Store
+
+.env
+.vercel/
+*.db-wal
+*.db-shm

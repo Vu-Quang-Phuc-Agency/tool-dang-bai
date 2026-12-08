@@ -6,9 +6,13 @@
  */
 
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const express = require("express");
 const multer = require("multer");
+if (process.env.VERCEL && !process.env.THREADS_STUDIO_DATA_DIR) {
+  process.env.THREADS_STUDIO_DATA_DIR = path.join(os.tmpdir(), "threads-studio");
+}
 const core = require("./lib/core");
 const generator = require("./lib/generator");
 const platforms = require("./lib/platforms");

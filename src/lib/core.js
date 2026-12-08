@@ -8,7 +8,6 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { Database } = require("node-sqlite3-wasm");
 const sharp = require("sharp");
 const { sleep, localIso, todayIso, crc32 } = require("./util");
 
@@ -84,10 +83,29 @@ class PostError extends Error {}
 
 let _db = null;
 
+function openDatabase(file) {
+  try {
+    const { DatabaseSync } = require("node:sqlite");
+    const native = new DatabaseSync(file);
+    const args = (values) => (Array.isArray(values) ? values : values == null ? [] : [values]);
+    return {
+      exec: (sql) => native.exec(sql),
+      run: (sql, values) => native.prepare(sql).run(...args(values)),
+      all: (sql, values) => native.prepare(sql).all(...args(values)),
+      get: (sql, values) => native.prepare(sql).get(...args(values)),
+      close: () => native.close(),
+    };
+  } catch (err) {
+    if (err.code !== "ERR_UNKNOWN_BUILTIN_MODULE" && err.code !== "MODULE_NOT_FOUND") throw err;
+    const { Database } = require("node-sqlite3-wasm");
+    return new Database(file);
+  }
+}
+
 function db() {
   if (_db) return _db;
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  const con = new Database(DB_FILE);
+  const con = openDatabase(DB_FILE);
   con.exec(`CREATE TABLE IF NOT EXISTS posts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     text TEXT NOT NULL,
